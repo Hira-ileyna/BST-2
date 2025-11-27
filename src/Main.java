@@ -13,7 +13,8 @@ public class Main {
         }
 
         System.out.println();
-        //tree.printInOrder();
+        tree.printInOrder();
+        System.out.println("The count of leaves: "  + tree.countLeaves());
 
         // Search test
         System.out.println("\nSearch tests:");

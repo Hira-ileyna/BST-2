@@ -117,23 +117,34 @@ public class BinaryTree {
 
     public void printInOrder() {
         printInOrder(root);  //her zaman baştan başladığımız için root çağrılır
-
+        System.out.println();
     }
 
     private void printInOrder(Node current) {
-        if (current == null) {
-            return;
-        }
         //recursive
-        printInOrder(current.left);
-        System.out.print(current.data + " ");
-        printInOrder(current.right);
+        if (current == null) return;
+
         //go left-subtree recursive
-
+        printInOrder(current.left);
         //current print
-
+        System.out.print(current.data + " ");
         //go right-subtree recursive
+        printInOrder(current.right);
     }
+
+    public int countLeaves() {
+       return countLeaves(root);
+
+    }
+    private int countLeaves(Node current) {
+        //recursive
+        if (current == null) return 0;
+
+        if (current.left == null && current.right == null) return 1;
+
+        return countLeaves(current.left) + countLeaves(current.right); //recursive yapıyı yazdırmış oluyoruz
+    }
+
 
 
 
